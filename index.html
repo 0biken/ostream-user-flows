@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OStream user flows: iPhone (iOS)</title>
+<style>
+.plat{margin:0 0 .4rem;font-size:.9rem}.plat a{color:var(--teal)}
+:root{--bg:#04162e;--panel:#0a2547;--panel2:#0d2f58;--line:#1d4573;--text:#e8f1fb;--muted:#9db6d1;--teal:#5fe3d3;--amber:#ffc857;--red:#ff7a7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hero{padding:44px 0 20px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:70ch}
+nav.chips{position:sticky;top:0;z-index:20;background:rgba(4,22,46,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.chips .wrap{scrollbar-width:thin;display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.chips a{white-space:nowrap;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+nav.chips a span{font-weight:400;color:var(--muted)}
+nav.chips a:hover,nav.chips a:focus-visible{border-color:var(--teal);outline:none}
+.cov{margin:28px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto}
+.cov h2{margin:0 0 4px;font-size:18px}
+.cov p{margin:0 0 12px;color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0}
+.bar{height:8px;width:120px;background:#12365f;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--teal)}
+.risk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;vertical-align:middle}
+.risk.high{background:rgba(255,122,122,.15);color:var(--red)}
+.risk.medium{background:rgba(255,200,87,.15);color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;color:var(--muted);font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.flow{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:36px}
+.flow>header{display:flex;gap:16px;align-items:center}
+.flow-id{flex:none;width:56px;height:56px;border-radius:14px;background:var(--teal);color:#04162e;font-weight:800;font-size:22px;display:grid;place-items:center}
+.flow h2{margin:0;font-size:26px;letter-spacing:-.01em}
+.tcs{margin:2px 0 0;color:var(--muted);font-size:14px}
+.path{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:18px 0 8px}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px}
+.path li+li{margin-left:22px;position:relative}
+.path li+li::before{content:"\2192";position:absolute;left:-17px;top:3px;color:var(--teal)}
+.note{margin:8px 0 22px;color:var(--muted);font-size:14px;max-width:80ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}
+.step{display:flex;flex-direction:column;gap:10px;min-width:0}
+.phone{display:block;width:100%;aspect-ratio:540/1182;border-radius:22px;overflow:hidden;background:#000;border:3px solid #17406b;padding:0;margin:0}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+button.shot{cursor:zoom-in;transition:transform .15s,border-color .15s}
+button.shot:hover,button.shot:focus-visible{transform:translateY(-2px);border-color:var(--teal);outline:none}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(95,227,211,.05) 10px 20px);border:2px dashed #3a6a9c;color:var(--muted)}
+.ph strong{color:var(--amber);font-size:15px}
+.ph span{font-size:13px}
+.ph svg{color:var(--amber)}
+.meta h3{display:inline;font-size:15px;margin:0;line-height:1.3}
+.num-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--panel2);border:1px solid var(--teal);color:var(--teal);font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px}
+.meta p{margin:4px 0 0;font-size:13.5px;color:var(--text)}
+.meta .src{color:var(--muted);font-size:12px}
+code{background:var(--panel);border-radius:4px;padding:0 4px;font-size:12px}
+footer{margin:56px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+dialog{border:0;background:transparent;padding:0;max-width:100vw;max-height:100vh;color:var(--text)}
+dialog::backdrop{background:rgba(2,10,22,.88)}
+.lb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
+.lb img{max-height:calc(100vh - 110px);max-width:min(94vw,520px);border-radius:20px;border:3px solid #17406b;background:#000}
+.lb-bar{display:flex;gap:10px;align-items:center}
+.lb button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{border-color:var(--teal);outline:none}
+.lb p{margin:0;font-size:14px;text-align:center;max-width:60ch}
+@media (max-width:560px){.wrap{padding:0 16px}.steps{grid-template-columns:repeat(2,1fr);gap:18px 12px}.flow h2{font-size:21px}.flow-id{width:46px;height:46px;font-size:18px}}
+@media print{body{background:#fff;color:#000}nav.chips,.lb{display:none}.phone{border-color:#999}.flow{break-inside:auto}.step{break-inside:avoid}.meta p,.num-badge{color:#000}.meta .src,.tcs,.note,.hero p{color:#444}a{color:#000}.cov,.path li{background:#fff;border-color:#bbb}.flow h2,.hero h1{color:#000}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button.shot{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero wrap">
+  <p class="plat"></p>
+  <h1>OStream user flows: iPhone (iOS)</h1>
+  <p>The 8 user flows from the test plan (v0.8), step by step, as recorded on an iPhone on 19-20 Dec 2026. Frames come from WhatsApp-compressed screen recordings, so they are softer than native screenshots. Emails, phone numbers and other people's details are blurred. Dashed cards mark steps that were not recorded on iOS.</p>
+</div>
+<nav class="chips" aria-label="Flows"><div class="wrap"><a href="#f1">F1<span> Onboarding &amp; auth</span></a><a href="#f2">F2<span> Create event</span></a><a href="#f3">F3<span> Invitations &amp; roles</span></a><a href="#f4">F4<span> Event participation</span></a><a href="#f5">F5<span> Discovery &amp; lists</span></a><a href="#f6">F6<span> Alerts</span></a><a href="#f7">F7<span> Account &amp; settings</span></a><a href="#f8">F8<span> Plans &amp; payments</span></a></div></nav>
+<main class="wrap">
+  <section class="cov" aria-labelledby="cov-h">
+    <h2 id="cov-h">Screenshot coverage</h2>
+    <p>66 of 84 steps have a screenshot; 18 are placeholders.</p>
+    <table>
+      <thead><tr><th>Flow</th><th>Name</th><th>Risk</th><th class="num">Steps</th><th class="num">Screenshots</th><th class="num">Needed</th><th>Coverage</th></tr></thead>
+      <tbody><tr><td><a href="#f1">F1</a></td><td>Onboarding &amp; auth</td><td><span class="risk high">High</span></td><td class="num">12</td><td class="num">11</td><td class="num">1</td><td><div class="bar" role="img" aria-label="92% of steps have a screenshot"><span style="width:92%"></span></div></td></tr><tr><td><a href="#f2">F2</a></td><td>Create event</td><td><span class="risk high">High</span></td><td class="num">15</td><td class="num">15</td><td class="num">0</td><td><div class="bar" role="img" aria-label="100% of steps have a screenshot"><span style="width:100%"></span></div></td></tr><tr><td><a href="#f3">F3</a></td><td>Invitations &amp; roles</td><td><span class="risk high">High</span></td><td class="num">11</td><td class="num">7</td><td class="num">4</td><td><div class="bar" role="img" aria-label="64% of steps have a screenshot"><span style="width:64%"></span></div></td></tr><tr><td><a href="#f4">F4</a></td><td>Event participation</td><td><span class="risk high">High</span></td><td class="num">17</td><td class="num">15</td><td class="num">2</td><td><div class="bar" role="img" aria-label="88% of steps have a screenshot"><span style="width:88%"></span></div></td></tr><tr><td><a href="#f5">F5</a></td><td>Discovery &amp; lists</td><td><span class="risk medium">Medium</span></td><td class="num">6</td><td class="num">4</td><td class="num">2</td><td><div class="bar" role="img" aria-label="67% of steps have a screenshot"><span style="width:67%"></span></div></td></tr><tr><td><a href="#f6">F6</a></td><td>Alerts</td><td><span class="risk medium">Medium</span></td><td class="num">6</td><td class="num">4</td><td class="num">2</td><td><div class="bar" role="img" aria-label="67% of steps have a screenshot"><span style="width:67%"></span></div></td></tr><tr><td><a href="#f7">F7</a></td><td>Account &amp; settings</td><td><span class="risk medium">Medium</span></td><td class="num">10</td><td class="num">5</td><td class="num">5</td><td><div class="bar" role="img" aria-label="50% of steps have a screenshot"><span style="width:50%"></span></div></td></tr><tr><td><a href="#f8">F8</a></td><td>Plans &amp; payments</td><td><span class="risk high">High</span></td><td class="num">7</td><td class="num">5</td><td class="num">2</td><td><div class="bar" role="img" aria-label="71% of steps have a screenshot"><span style="width:71%"></span></div></td></tr></tbody>
+      <tfoot><tr><td colspan="3">Total</td><td class="num">84</td><td class="num">66</td><td class="num">18</td><td></td></tr></tfoot>
+    </table>
+    <div class="legend"><span><i style="background:#17406b"></i>Screenshot</span><span><i style="border:2px dashed #3a6a9c"></i>Screenshot needed</span><span>Click a screenshot to enlarge; use the arrow keys to move between them.</span></div>
+  </section>
+<section id="f1" class="flow" aria-labelledby="f1-h">
+  <header>
+    <div class="flow-id">F1</div>
+    <div>
+      <h2 id="f1-h">Onboarding &amp; auth <span class="risk high">High risk</span></h2>
+      <p class="tcs">Test cases: TC-001 to TC-005, TC-110 to TC-119</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Open app</li><li>Welcome</li><li>Create an account (name, then email + password)</li><li>6-digit email code</li><li>Success</li><li>Home. Login with email. Forgot password: email, then code, then new password</li></ol>
+  <p class="note">Recorded on iPhone 19-20 Dec. The tester&#x27;s email address is blurred. The iOS Login screen shows no Google or Apple button, so social login has no screenshot.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-01-welcome-screen.jpg" data-cap="F1 step 1: Welcome screen">
+    <img src="images/f1-onboarding-and-auth-01-welcome-screen.jpg" alt="Welcome screen: First screen: Create an account now, or Sign In." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Welcome screen</h3><p>First screen: Create an account now, or Sign In.</p><p class="src">Tester screenshot, iPhone, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-02-sign-up-name.jpg" data-cap="F1 step 2: Sign up: name">
+    <img src="images/f1-onboarding-and-auth-02-sign-up-name.jpg" alt="Sign up: name: Step 1 of sign-up asks for first and last name." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Sign up: name</h3><p>Step 1 of sign-up asks for first and last name.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-03-sign-up-email-and-password.jpg" data-cap="F1 step 3: Sign up: email and password">
+    <img src="images/f1-onboarding-and-auth-03-sign-up-email-and-password.jpg" alt="Sign up: email and password: Step 2: email, password and confirm. The rules (8 characters, lowercase, number, special character, uppercase) tick off as you type." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Sign up: email and password</h3><p>Step 2: email, password and confirm. The rules (8 characters, lowercase, number, special character, uppercase) tick off as you type.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-04-verify-6-digit-email-code.jpg" data-cap="F1 step 4: Verify 6-digit email code">
+    <img src="images/f1-onboarding-and-auth-04-verify-6-digit-email-code.jpg" alt="Verify 6-digit email code: A 6-digit code is emailed; iOS offers it from Mail above the keyboard." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Verify 6-digit email code</h3><p>A 6-digit code is emailed; iOS offers it from Mail above the keyboard.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-05-account-created.jpg" data-cap="F1 step 5: Account created">
+    <img src="images/f1-onboarding-and-auth-05-account-created.jpg" alt="Account created: Success: your account has been created." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Account created</h3><p>Success: your account has been created.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-06-log-in.jpg" data-cap="F1 step 6: Log in">
+    <img src="images/f1-onboarding-and-auth-06-log-in.jpg" alt="Log in: Existing users log in with email and password." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Log in</h3><p>Existing users log in with email and password.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Login or Welcome screen with Sign in with Apple / Google, if the build has them</span>
+  </div>
+  <div class="meta"><span class="num-badge">7</span><h3>Social login</h3><p>Continue with Apple or Google. Not offered on the iOS Login screen in this build.</p><p class="src">Add as <code>images/f1-onboarding-and-auth-07-social-login.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-08-forgot-password-email.jpg" data-cap="F1 step 8: Forgot password: email">
+    <img src="images/f1-onboarding-and-auth-08-forgot-password-email.jpg" alt="Forgot password: email: User asks for a reset code by entering their email." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">8</span><h3>Forgot password: email</h3><p>User asks for a reset code by entering their email.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-09-forgot-password-code.jpg" data-cap="F1 step 9: Forgot password: code">
+    <img src="images/f1-onboarding-and-auth-09-forgot-password-code.jpg" alt="Forgot password: code: User enters the 6-digit code from the email." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">9</span><h3>Forgot password: code</h3><p>User enters the 6-digit code from the email.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-10-forgot-password-new-password.jpg" data-cap="F1 step 10: Forgot password: new password">
+    <img src="images/f1-onboarding-and-auth-10-forgot-password-new-password.jpg" alt="Forgot password: new password: New password and confirm, checked against the same rules." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">10</span><h3>Forgot password: new password</h3><p>New password and confirm, checked against the same rules.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-11-password-reset.jpg" data-cap="F1 step 11: Password reset">
+    <img src="images/f1-onboarding-and-auth-11-password-reset.jpg" alt="Password reset: Success: your password has been reset; the app returns to Login." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">11</span><h3>Password reset</h3><p>Success: your password has been reset; the app returns to Login.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f1-onboarding-and-auth-12-home.jpg" data-cap="F1 step 12: Home">
+    <img src="images/f1-onboarding-and-auth-12-home.jpg" alt="Home: After sign-in the user lands on Home." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">12</span><h3>Home</h3><p>After sign-in the user lands on Home.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+  </ol>
+</section>
+<section id="f2" class="flow" aria-labelledby="f2-h">
+  <header>
+    <div class="flow-id">F2</div>
+    <div>
+      <h2 id="f2-h">Create event <span class="risk high">High risk</span></h2>
+      <p class="tcs">Test cases: TC-020 to TC-049, TC-120 to TC-130</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Home</li><li>+</li><li>Event mode</li><li>Intro + accept Event Policies</li><li>Get Started</li><li>Steps 1-5</li><li>Create Event or Save as draft</li><li>Event plans</li><li>Success. Later: Update event</li></ol>
+  <p class="note">Two events were created on iPhone: Happy Birthday Daniel (Ibadan, 19 Dec) and Kareem groups Conference (Amsterdam, 20 Dec). Updating the second event failed with an error.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-01-tap-on-home.jpg" data-cap="F2 step 1: Tap + on Home">
+    <img src="images/f2-create-event-01-tap-on-home.jpg" alt="Tap + on Home: A new account starts with No events; the + button starts event creation." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Tap + on Home</h3><p>A new account starts with No events; the + button starts event creation.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-02-choose-event-mode.jpg" data-cap="F2 step 2: Choose event mode">
+    <img src="images/f2-create-event-02-choose-event-mode.jpg" alt="Choose event mode: No streaming is selectable; Streaming is marked Coming soon." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Choose event mode</h3><p>No streaming is selectable; Streaming is marked Coming soon.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-03-intro-and-event-policies.jpg" data-cap="F2 step 3: Intro and Event Policies">
+    <img src="images/f2-create-event-03-intro-and-event-policies.jpg" alt="Intro and Event Policies: User agrees to the Event Policies, then taps Get Started." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Intro and Event Policies</h3><p>User agrees to the Event Policies, then taps Get Started.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-04-step-1-category.jpg" data-cap="F2 step 4: Step 1: Category">
+    <img src="images/f2-create-event-04-step-1-category.jpg" alt="Step 1: Category: Pick a category (Birthday, Carnival, Wedding ... Other)." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Step 1: Category</h3><p>Pick a category (Birthday, Carnival, Wedding ... Other).</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-05-step-2-cover-photo.jpg" data-cap="F2 step 5: Step 2: Cover photo">
+    <img src="images/f2-create-event-05-step-2-cover-photo.jpg" alt="Step 2: Cover photo: Add Cover Photo opens the iOS photo picker, then a preview." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Step 2: Cover photo</h3><p>Add Cover Photo opens the iOS photo picker, then a preview.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-06-step-2-name-and-description.jpg" data-cap="F2 step 6: Step 2: Name and description">
+    <img src="images/f2-create-event-06-step-2-name-and-description.jpg" alt="Step 2: Name and description: Event name and description, with the cover photo above." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Step 2: Name and description</h3><p>Event name and description, with the cover photo above.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-07-step-3-location.jpg" data-cap="F2 step 7: Step 3: Location">
+    <img src="images/f2-create-event-07-step-3-location.jpg" alt="Step 3: Location: Search and pick the event location from suggestions." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">7</span><h3>Step 3: Location</h3><p>Search and pick the event location from suggestions.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-08-step-4-date-picker.jpg" data-cap="F2 step 8: Step 4: Date picker">
+    <img src="images/f2-create-event-08-step-4-date-picker.jpg" alt="Step 4: Date picker: Event date uses a calendar; past days are greyed out." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">8</span><h3>Step 4: Date picker</h3><p>Event date uses a calendar; past days are greyed out.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-09-step-4-timezone-and-time.jpg" data-cap="F2 step 9: Step 4: Timezone and time">
+    <img src="images/f2-create-event-09-step-4-timezone-and-time.jpg" alt="Step 4: Timezone and time: Timezone is set from the location; start time and duration are entered as HH:MM." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">9</span><h3>Step 4: Timezone and time</h3><p>Timezone is set from the location; start time and duration are entered as HH:MM.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-10-step-5-event-summary.jpg" data-cap="F2 step 10: Step 5: Event summary">
+    <img src="images/f2-create-event-10-step-5-event-summary.jpg" alt="Step 5: Event summary: Review the details, then Create Event or Save as draft." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">10</span><h3>Step 5: Event summary</h3><p>Review the details, then Create Event or Save as draft.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-11-event-plans.jpg" data-cap="F2 step 11: Event plans">
+    <img src="images/f2-create-event-11-event-plans.jpg" alt="Event plans: After creating, the user chooses a plan (see F8)." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">11</span><h3>Event plans</h3><p>After creating, the user chooses a plan (see F8).</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-12-event-created.jpg" data-cap="F2 step 12: Event created">
+    <img src="images/f2-create-event-12-event-created.jpg" alt="Event created: Success: the event plan is confirmed." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">12</span><h3>Event created</h3><p>Success: the event plan is confirmed.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-13-event-menu-update-event.jpg" data-cap="F2 step 13: Event menu: Update event">
+    <img src="images/f2-create-event-13-event-menu-update-event.jpg" alt="Event menu: Update event: The ... menu offers Update event, Media upload link, Settings, Reschedule event and Cancel." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">13</span><h3>Event menu: Update event</h3><p>The ... menu offers Update event, Media upload link, Settings, Reschedule event and Cancel.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-14-update-event-summary.jpg" data-cap="F2 step 14: Update event: summary">
+    <img src="images/f2-create-event-14-update-event-summary.jpg" alt="Update event: summary: The edited event is reviewed, then Update Event." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">14</span><h3>Update event: summary</h3><p>The edited event is reviewed, then Update Event.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f2-create-event-15-update-event-fails.jpg" data-cap="F2 step 15: Update event fails">
+    <img src="images/f2-create-event-15-update-event-fails.jpg" alt="Update event fails: Update Event shows Error: has_read_policy is not allowed, and the change is not saved. Candidate bug." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">15</span><h3>Update event fails</h3><p>Update Event shows Error: has_read_policy is not allowed, and the change is not saved. Candidate bug.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+  </ol>
+</section>
+<section id="f3" class="flow" aria-labelledby="f3-h">
+  <header>
+    <div class="flow-id">F3</div>
+    <div>
+      <h2 id="f3-h">Invitations &amp; roles <span class="risk high">High risk</span></h2>
+      <p class="tcs">Test cases: TC-060 to TC-068, TC-140 to TC-147</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Host shares invite link or QR</li><li>Guest requests to join</li><li>Host gets an alert</li><li>Guests</li><li>Invitation Requests</li><li>Accept with role or Reject</li><li>Guest gets an alert</li><li>Event shows under Invited. Host or co-host can change a role later</li></ol>
+  <p class="note">Host side recorded on iPhone 19-20 Dec. The guest side (web invite, guest alert, Invited list) was not recorded on iOS.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-01-host-shares-invite-link-or-qr.jpg" data-cap="F3 step 1: Host shares invite link or QR">
+    <img src="images/f3-invitations-and-roles-01-host-shares-invite-link-or-qr.jpg" alt="Host shares invite link or QR: Add Guests &gt; Invite guests shows a QR code, the link and a share button." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Host shares invite link or QR</h3><p>Add Guests &gt; Invite guests shows a QR code, the link and a share button.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Web invite page opened in Safari on an iPhone</span>
+  </div>
+  <div class="meta"><span class="num-badge">2</span><h3>Guest opens the web invite</h3><p>The invite page lists the event and a form to request a spot.</p><p class="src">Add as <code>images/f3-invitations-and-roles-02-guest-opens-the-web-invite.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-03-guest-gets-the-app.jpg" data-cap="F3 step 3: Guest gets the app">
+    <img src="images/f3-invitations-and-roles-03-guest-gets-the-app.jpg" alt="Guest gets the app: The OStream website offers Download O&#x27;Stream with the Apple logo." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Guest gets the app</h3><p>The OStream website offers Download O&#x27;Stream with the Apple logo.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-04-host-gets-an-alert.jpg" data-cap="F3 step 4: Host gets an alert">
+    <img src="images/f3-invitations-and-roles-04-host-gets-an-alert.jpg" alt="Host gets an alert: Each booking request appears in Alerts as an invitation request." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Host gets an alert</h3><p>Each booking request appears in Alerts as an invitation request.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-05-guests-invitation-requests.jpg" data-cap="F3 step 5: Guests &gt; Invitation Requests">
+    <img src="images/f3-invitations-and-roles-05-guests-invitation-requests.jpg" alt="Guests &gt; Invitation Requests: Pending requests wait for the host; the guest&#x27;s email is partly masked by the app." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Guests &gt; Invitation Requests</h3><p>Pending requests wait for the host; the guest&#x27;s email is partly masked by the app.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-06-accept-with-a-role.jpg" data-cap="F3 step 6: Accept with a role">
+    <img src="images/f3-invitations-and-roles-06-accept-with-a-role.jpg" alt="Accept with a role: Pick a role from the dropdown (here Photographer), then Accept Request (or Reject)." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Accept with a role</h3><p>Pick a role from the dropdown (here Photographer), then Accept Request (or Reject).</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-07-request-accepted.jpg" data-cap="F3 step 7: Request accepted">
+    <img src="images/f3-invitations-and-roles-07-request-accepted.jpg" alt="Request accepted: The guest moves to Accepted Guests with the role." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">7</span><h3>Request accepted</h3><p>The guest moves to Accepted Guests with the role.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f3-invitations-and-roles-08-participant-in-the-live-event.jpg" data-cap="F3 step 8: Participant in the live event">
+    <img src="images/f3-invitations-and-roles-08-participant-in-the-live-event.jpg" alt="Participant in the live event: The accepted guest is listed under Participants with the role." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">8</span><h3>Participant in the live event</h3><p>The accepted guest is listed under Participants with the role.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Guest&#x27;s iPhone: alert that the request was approved</span>
+  </div>
+  <div class="meta"><span class="num-badge">9</span><h3>Guest gets an alert</h3><p>The guest is told the request was approved and in which role.</p><p class="src">Add as <code>images/f3-invitations-and-roles-09-guest-gets-an-alert.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Guest&#x27;s iPhone: Home &gt; Invited with the event</span>
+  </div>
+  <div class="meta"><span class="num-badge">10</span><h3>Event shows under Invited</h3><p>The event opens with the Assigned role.</p><p class="src">Add as <code>images/f3-invitations-and-roles-10-event-shows-under-invited.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Guests list with the role dropdown open on an accepted guest</span>
+  </div>
+  <div class="meta"><span class="num-badge">11</span><h3>Change a role later</h3><p>The host or a co-host can change a guest&#x27;s role from the Guests list.</p><p class="src">Add as <code>images/f3-invitations-and-roles-11-change-a-role-later.jpg</code></p></div>
+</li>
+  </ol>
+</section>
+<section id="f4" class="flow" aria-labelledby="f4-h">
+  <header>
+    <div class="flow-id">F4</div>
+    <div>
+      <h2 id="f4-h">Event participation <span class="risk high">High risk</span></h2>
+      <p class="tcs">Test cases: TC-070 to TC-075, TC-150 to TC-167</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Start event</li><li>Live event dashboard</li><li>Media upload link (QR / link)</li><li>Guest opens the link in the browser</li><li>details</li><li>permissions</li><li>photo or video</li><li>Submit</li><li>Media appears in the event. Settings: media privacy. End event. After the event: feedback</li></ol>
+  <p class="note">Recorded on iPhone 19-20 Dec as the host. The guest upload was done in Chrome on the same iPhone. The contributor&#x27;s email and phone number are blurred. Photographer and Content Creator in-app capture were not recorded on iOS.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-01-start-the-event.jpg" data-cap="F4 step 1: Start the event">
+    <img src="images/f4-event-participation-01-start-the-event.jpg" alt="Start the event: Start Event asks to confirm starting before the scheduled time." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Start the event</h3><p>Start Event asks to confirm starting before the scheduled time.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-02-event-is-live.jpg" data-cap="F4 step 2: Event is Live">
+    <img src="images/f4-event-participation-02-event-is-live.jpg" alt="Event is Live: The event shows a Live badge and Join Now." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Event is Live</h3><p>The event shows a Live badge and Join Now.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-03-live-event-dashboard.jpg" data-cap="F4 step 3: Live event dashboard">
+    <img src="images/f4-event-participation-03-live-event-dashboard.jpg" alt="Live event dashboard: Photos, Videos, Synced and Active counts, Participants, and the media tabs." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Live event dashboard</h3><p>Photos, Videos, Synced and Active counts, Participants, and the media tabs.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-04-media-upload-link.jpg" data-cap="F4 step 4: Media upload link">
+    <img src="images/f4-event-participation-04-media-upload-link.jpg" alt="Media upload link: Enable public uploads; anyone with the QR code or link can upload without RSVP." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Media upload link</h3><p>Enable public uploads; anyone with the QR code or link can upload without RSVP.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-05-guest-upload-link-details.jpg" data-cap="F4 step 5: Guest upload link: details">
+    <img src="images/f4-event-participation-05-guest-upload-link-details.jpg" alt="Guest upload link: details: The upload page asks for first and last name, optional phone and email, and a description." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Guest upload link: details</h3><p>The upload page asks for first and last name, optional phone and email, and a description.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-06-guest-upload-link-permissions.jpg" data-cap="F4 step 6: Guest upload link: permissions">
+    <img src="images/f4-event-participation-06-guest-upload-link-permissions.jpg" alt="Guest upload link: permissions: The browser asks for camera and microphone access; location is also required." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Guest upload link: permissions</h3><p>The browser asks for camera and microphone access; location is also required.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-07-capture-and-upload-media.jpg" data-cap="F4 step 7: Capture and upload media">
+    <img src="images/f4-event-participation-07-capture-and-upload-media.jpg" alt="Capture and upload media: Step 2 of 2: choose Photo (HD) or Video (120 s max), then Open Camera." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">7</span><h3>Capture and upload media</h3><p>Step 2 of 2: choose Photo (HD) or Video (120 s max), then Open Camera.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-08-guest-capture-photo.jpg" data-cap="F4 step 8: Guest capture: photo">
+    <img src="images/f4-event-participation-08-guest-capture-photo.jpg" alt="Guest capture: photo: The in-browser camera captures a HD photo with GPS." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">8</span><h3>Guest capture: photo</h3><p>The in-browser camera captures a HD photo with GPS.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-09-review-captured-photo.jpg" data-cap="F4 step 9: Review captured photo">
+    <img src="images/f4-event-participation-09-review-captured-photo.jpg" alt="Review captured photo: Retake, or Attach &amp; Continue." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">9</span><h3>Review captured photo</h3><p>Retake, or Attach &amp; Continue.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-10-guest-capture-video.jpg" data-cap="F4 step 10: Guest capture: video">
+    <img src="images/f4-event-participation-10-guest-capture-video.jpg" alt="Guest capture: video: Video recording counts down from 2:00." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">10</span><h3>Guest capture: video</h3><p>Video recording counts down from 2:00.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-11-submitting-media.jpg" data-cap="F4 step 11: Submitting media">
+    <img src="images/f4-event-participation-11-submitting-media.jpg" alt="Submitting media: The upload shows progress before submission." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">11</span><h3>Submitting media</h3><p>The upload shows progress before submission.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-12-submission-received.jpg" data-cap="F4 step 12: Submission received">
+    <img src="images/f4-event-participation-12-submission-received.jpg" alt="Submission received: The upload is submitted for the host and co-hosts to see." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">12</span><h3>Submission received</h3><p>The upload is submitted for the host and co-hosts to see.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-13-media-appears-in-the-event.jpg" data-cap="F4 step 13: Media appears in the event">
+    <img src="images/f4-event-participation-13-media-appears-in-the-event.jpg" alt="Media appears in the event: The dashboard counts update (1 photo, 1 video, 2 synced) and thumbnails appear." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">13</span><h3>Media appears in the event</h3><p>The dashboard counts update (1 photo, 1 video, 2 synced) and thumbnails appear.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-14-settings-media-privacy.jpg" data-cap="F4 step 14: Settings: media privacy">
+    <img src="images/f4-event-participation-14-settings-media-privacy.jpg" alt="Settings: media privacy: Event Settings &gt; Media privacy &gt; Photo sets who can see photos (Co-hosts, Photographers, Content Creators, Guests)." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">14</span><h3>Settings: media privacy</h3><p>Event Settings &gt; Media privacy &gt; Photo sets who can see photos (Co-hosts, Photographers, Content Creators, Guests).</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f4-event-participation-15-end-event.jpg" data-cap="F4 step 15: End event">
+    <img src="images/f4-event-participation-15-end-event.jpg" alt="End event: The ... menu on a live event offers End event." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">15</span><h3>End event</h3><p>The ... menu on a live event offers End event.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>A photo or video opened full screen from the event gallery</span>
+  </div>
+  <div class="meta"><span class="num-badge">16</span><h3>View in the shared gallery</h3><p>Items open full screen with download and delete controls.</p><p class="src">Add as <code>images/f4-event-participation-16-view-in-the-shared-gallery.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Feedback prompt shown after an event ends</span>
+  </div>
+  <div class="meta"><span class="num-badge">17</span><h3>Post-event feedback</h3><p>After the event, participants are asked for feedback.</p><p class="src">Add as <code>images/f4-event-participation-17-post-event-feedback.jpg</code></p></div>
+</li>
+  </ol>
+</section>
+<section id="f5" class="flow" aria-labelledby="f5-h">
+  <header>
+    <div class="flow-id">F5</div>
+    <div>
+      <h2 id="f5-h">Discovery &amp; lists <span class="risk medium">Medium risk</span></h2>
+      <p class="tcs">Test cases: TC-010 to TC-016</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Home</li><li>Search / chips (Live, Upcoming, Invited, My Events, Drafts)</li><li>Event card</li></ol>
+  <p class="note">Recorded on iPhone 19-20 Dec.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f5-discovery-and-lists-01-home-lists.jpg" data-cap="F5 step 1: Home lists">
+    <img src="images/f5-discovery-and-lists-01-home-lists.jpg" alt="Home lists: Home groups events as Live and My events, with the cover photo on each card." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Home lists</h3><p>Home groups events as Live and My events, with the cover photo on each card.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f5-discovery-and-lists-02-upcoming-chip.jpg" data-cap="F5 step 2: Upcoming chip">
+    <img src="images/f5-discovery-and-lists-02-upcoming-chip.jpg" alt="Upcoming chip: Filter chips narrow the list; Upcoming shows events not yet started." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Upcoming chip</h3><p>Filter chips narrow the list; Upcoming shows events not yet started.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f5-discovery-and-lists-03-my-events-chip.jpg" data-cap="F5 step 3: My Events chip">
+    <img src="images/f5-discovery-and-lists-03-my-events-chip.jpg" alt="My Events chip: My Events shows the user&#x27;s own events." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>My Events chip</h3><p>My Events shows the user&#x27;s own events.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Home with text typed in Search and the filtered result</span>
+  </div>
+  <div class="meta"><span class="num-badge">4</span><h3>Search</h3><p>The search box filters events by name.</p><p class="src">Add as <code>images/f5-discovery-and-lists-04-search.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f5-discovery-and-lists-05-open-an-event-card.jpg" data-cap="F5 step 5: Open an event card">
+    <img src="images/f5-discovery-and-lists-05-open-an-event-card.jpg" alt="Open an event card: Tapping a card opens Event Details." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Open an event card</h3><p>Tapping a card opens Event Details.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Home with the Drafts chip selected and at least one draft</span>
+  </div>
+  <div class="meta"><span class="num-badge">6</span><h3>Drafts chip</h3><p>Drafts lists events saved as draft.</p><p class="src">Add as <code>images/f5-discovery-and-lists-06-drafts-chip.jpg</code></p></div>
+</li>
+  </ol>
+</section>
+<section id="f6" class="flow" aria-labelledby="f6-h">
+  <header>
+    <div class="flow-id">F6</div>
+    <div>
+      <h2 id="f6-h">Alerts <span class="risk medium">Medium risk</span></h2>
+      <p class="tcs">Test cases: TC-080 to TC-085, TC-170 to TC-175</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Alerts tab</li><li>view notification</li><li>Mark all as read; push buttons View Event / Mark as read; tap opens the event or the ended event; Profile</li><li>Notifications toggle</li></ol>
+  <p class="note">Recorded on iPhone 19-20 Dec. No push notification was captured.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f6-alerts-01-alerts-empty-state.jpg" data-cap="F6 step 1: Alerts: empty state">
+    <img src="images/f6-alerts-01-alerts-empty-state.jpg" alt="Alerts: empty state: A new account shows No notification." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Alerts: empty state</h3><p>A new account shows No notification.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f6-alerts-02-alerts-tab.jpg" data-cap="F6 step 2: Alerts tab">
+    <img src="images/f6-alerts-02-alerts-tab.jpg" alt="Alerts tab: Notifications are listed newest first, with Mark all as read at the top." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Alerts tab</h3><p>Notifications are listed newest first, with Mark all as read at the top.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>iOS notification (lock screen or banner) for OStream, long-pressed to show its buttons</span>
+  </div>
+  <div class="meta"><span class="num-badge">3</span><h3>Push notification buttons</h3><p>The push offers View Event and Mark as read.</p><p class="src">Add as <code>images/f6-alerts-03-push-notification-buttons.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f6-alerts-04-tap-a-notification.jpg" data-cap="F6 step 4: Tap a notification">
+    <img src="images/f6-alerts-04-tap-a-notification.jpg" alt="Tap a notification: Tapping opens the related event." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Tap a notification</h3><p>Tapping opens the related event.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Event Details for an ended event opened from an alert</span>
+  </div>
+  <div class="meta"><span class="num-badge">5</span><h3>Tap a notification for an ended event</h3><p>An ended event opens its ended state.</p><p class="src">Add as <code>images/f6-alerts-05-tap-a-notification-for-an-ended-event.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f6-alerts-06-notifications-toggle.jpg" data-cap="F6 step 6: Notifications toggle">
+    <img src="images/f6-alerts-06-notifications-toggle.jpg" alt="Notifications toggle: Profile &gt; Notifications turns push notifications on or off." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Notifications toggle</h3><p>Profile &gt; Notifications turns push notifications on or off.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+  </ol>
+</section>
+<section id="f7" class="flow" aria-labelledby="f7-h">
+  <header>
+    <div class="flow-id">F7</div>
+    <div>
+      <h2 id="f7-h">Account &amp; settings <span class="risk medium">Medium risk</span></h2>
+      <p class="tcs">Test cases: TC-004, TC-090 to TC-097, TC-190 to TC-193</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Profile (Created/Invited/Total)</li><li>Manage account (Email address, Change password, Close account)</li><li>Help center</li><li>Privacy policy</li><li>Terms of Use</li><li>Feedback</li><li>Logout</li></ol>
+  <p class="note">Recorded on iPhone 20 Dec. Only Manage account &gt; Change password was opened; the other Profile pages have no iOS screenshot yet.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f7-account-and-settings-01-profile.jpg" data-cap="F7 step 1: Profile">
+    <img src="images/f7-account-and-settings-01-profile.jpg" alt="Profile: Shows the photo, the Created / Invited / Total counts and the menu." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Profile</h3><p>Shows the photo, the Created / Invited / Total counts and the menu.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Profile photo picker and preview on iPhone</span>
+  </div>
+  <div class="meta"><span class="num-badge">2</span><h3>Change profile photo</h3><p>Pick a photo, preview it, then Save.</p><p class="src">Add as <code>images/f7-account-and-settings-02-change-profile-photo.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f7-account-and-settings-03-manage-account.jpg" data-cap="F7 step 3: Manage account">
+    <img src="images/f7-account-and-settings-03-manage-account.jpg" alt="Manage account: Email address, Change password and Close account." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Manage account</h3><p>Email address, Change password and Close account.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f7-account-and-settings-04-change-password-code.jpg" data-cap="F7 step 4: Change password: code">
+    <img src="images/f7-account-and-settings-04-change-password-code.jpg" alt="Change password: code: A 6-digit code is emailed before the password can be changed." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">4</span><h3>Change password: code</h3><p>A 6-digit code is emailed before the password can be changed.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f7-account-and-settings-05-change-password-new-password.jpg" data-cap="F7 step 5: Change password: new password">
+    <img src="images/f7-account-and-settings-05-change-password-new-password.jpg" alt="Change password: new password: New password and confirm, with the password rules." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">5</span><h3>Change password: new password</h3><p>New password and confirm, with the password rules.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Help center screen opened from Profile</span>
+  </div>
+  <div class="meta"><span class="num-badge">6</span><h3>Help center</h3><p>Shows the support email address; tapping it opens the mail app.</p><p class="src">Add as <code>images/f7-account-and-settings-06-help-center.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Privacy policy screen opened from Profile</span>
+  </div>
+  <div class="meta"><span class="num-badge">7</span><h3>Privacy policy</h3><p>Code of conduct, refund and privacy terms in the app.</p><p class="src">Add as <code>images/f7-account-and-settings-07-privacy-policy.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Terms of Use screen opened from Profile</span>
+  </div>
+  <div class="meta"><span class="num-badge">8</span><h3>Terms of Use</h3><p>Terms of Use document.</p><p class="src">Add as <code>images/f7-account-and-settings-08-terms-of-use.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Feedback screen opened from Profile</span>
+  </div>
+  <div class="meta"><span class="num-badge">9</span><h3>Feedback</h3><p>Star rating and a comment box, then Submit.</p><p class="src">Add as <code>images/f7-account-and-settings-09-feedback.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f7-account-and-settings-10-logout.jpg" data-cap="F7 step 10: Logout">
+    <img src="images/f7-account-and-settings-10-logout.jpg" alt="Logout: Logout sits at the bottom of the Profile menu." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">10</span><h3>Logout</h3><p>Logout sits at the bottom of the Profile menu.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+  </ol>
+</section>
+<section id="f8" class="flow" aria-labelledby="f8-h">
+  <header>
+    <div class="flow-id">F8</div>
+    <div>
+      <h2 id="f8-h">Plans &amp; payments <span class="risk high">High risk</span></h2>
+      <p class="tcs">Test cases: TC-050 to TC-057, TC-180 to TC-187</p>
+    </div>
+  </header>
+  <ol class="path" aria-label="Flow path"><li>Event plans (4 tiers)</li><li>Start Free, or paid plan</li><li>iOS: Apple In-App Purchase</li><li>verify</li><li>back to app with plan applied</li></ol>
+  <p class="note">Recorded on iPhone 19 Dec. Prices show in USD on iOS (NGN on Android). Only Start Free was used, so no Apple purchase sheet was recorded.</p>
+  <ol class="steps">
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f8-plans-and-payments-01-event-plans-loading.jpg" data-cap="F8 step 1: Event plans: loading">
+    <img src="images/f8-plans-and-payments-01-event-plans-loading.jpg" alt="Event plans: loading: Plans load after the event is created (Fetch Pricing)." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">1</span><h3>Event plans: loading</h3><p>Plans load after the event is created (Fetch Pricing).</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f8-plans-and-payments-02-event-plans-free.jpg" data-cap="F8 step 2: Event plans: Free">
+    <img src="images/f8-plans-and-payments-02-event-plans-free.jpg" alt="Event plans: Free: Free: $0 per event, 1 co-host, 1 content creator, 1 photographer." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">2</span><h3>Event plans: Free</h3><p>Free: $0 per event, 1 co-host, 1 content creator, 1 photographer.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f8-plans-and-payments-03-event-plans-essential.jpg" data-cap="F8 step 3: Event plans: Essential">
+    <img src="images/f8-plans-and-payments-03-event-plans-essential.jpg" alt="Event plans: Essential: Essential: USD 40 per event, marked Most Popular; swipe for Celebration and Legacy." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">3</span><h3>Event plans: Essential</h3><p>Essential: USD 40 per event, marked Most Popular; swipe for Celebration and Legacy.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Apple purchase sheet for a paid plan (sandbox account)</span>
+  </div>
+  <div class="meta"><span class="num-badge">4</span><h3>Apple In-App Purchase</h3><p>On iOS a paid plan is bought through Apple&#x27;s purchase sheet.</p><p class="src">Add as <code>images/f8-plans-and-payments-04-apple-in-app-purchase.jpg</code></p></div>
+</li>
+<li class="step missing">
+  <div class="phone ph" aria-label="Screenshot needed">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <strong>Screenshot needed</strong><span>Plans screen after cancelling the Apple purchase sheet</span>
+  </div>
+  <div class="meta"><span class="num-badge">5</span><h3>Purchase cancelled</h3><p>Cancelling the Apple sheet returns to the plans.</p><p class="src">Add as <code>images/f8-plans-and-payments-05-purchase-cancelled.jpg</code></p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f8-plans-and-payments-06-start-free.jpg" data-cap="F8 step 6: Start Free">
+    <img src="images/f8-plans-and-payments-06-start-free.jpg" alt="Start Free: Start Free applies the Free plan without payment." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">6</span><h3>Start Free</h3><p>Start Free applies the Free plan without payment.</p><p class="src">iOS recording, 20 Dec</p></div>
+</li>
+<li class="step">
+  <button class="phone shot" type="button" data-full="images/f8-plans-and-payments-07-event-created-with-plan.jpg" data-cap="F8 step 7: Event created with plan">
+    <img src="images/f8-plans-and-payments-07-event-created-with-plan.jpg" alt="Event created with plan: Success: the event plan is confirmed and the event appears on Home." loading="lazy" width="540" height="1170">
+  </button>
+  <div class="meta"><span class="num-badge">7</span><h3>Event created with plan</h3><p>Success: the event plan is confirmed and the event appears on Home.</p><p class="src">iOS recording, 19 Dec</p></div>
+</li>
+  </ol>
+</section>
+  <footer>Built from OStream_Test_Plan_ V0.8.xlsx (User Flows sheet). Each screenshot lists its source under the step. To fill a placeholder, save the screenshot in the <code>images</code> folder using the name shown on the card and point the card at it.</footer>
+</main>
+<dialog id="lb" aria-label="Screenshot viewer"><div class="lb"><img alt="" width="540" height="1182"><p></p><div class="lb-bar"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-close>Close</button></div></div></dialog>
+<script>
+(function(){
+  var shots=[].slice.call(document.querySelectorAll('button.shot')),dlg=document.getElementById('lb'),img=dlg.querySelector('img'),cap=dlg.querySelector('p'),i=0,opener=null;
+  function show(n){i=(n+shots.length)%shots.length;img.src=shots[i].dataset.full;img.alt=shots[i].dataset.cap;cap.textContent=shots[i].dataset.cap;}
+  shots.forEach(function(b,n){b.addEventListener('click',function(){opener=b;show(n);dlg.showModal();});});
+  dlg.querySelector('[data-prev]').onclick=function(){show(i-1)};
+  dlg.querySelector('[data-next]').onclick=function(){show(i+1)};
+  dlg.querySelector('[data-close]').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close();});
+  dlg.addEventListener('close',function(){if(opener)opener.focus();});
+  dlg.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft')show(i-1);if(ev.key==='ArrowRight')show(i+1);});
+})();
+</script>
+</body>
+</html>
